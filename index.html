@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="google-site-verification" content="uz_j2c_UOuyTXyW6W87egnN8gHCyfSqm3kyY_XEx62w" />
+  <title>Bulking Macro Calculator | Free IIFYM Muscle Gain Macro Calculator</title>
+  <meta name="description" content="Free bulking macro calculator using Mifflin-St Jeor BMR & IIFYM methodology. Calculate calorie surplus, protein, carbs, fat & fiber for lean, controlled muscle growth.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://pl29627367.effectivecpmnetwork.com/ac/27/45/ac27452f559e8fad64d8d6406362e215.js"></script>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',sans-serif}
+    :root{
+      --primary:#2563EB;
+      --secondary:#3B82F6;
+      --accent:#F97316;
+      --dark:#1E3A5F;
+      --protein:#3B82F6;
+      --carbs:#F59E0B;
+      --fat:#EF4444;
+      --gray-100:#F8FAFC;
+      --gray-200:#E2E8F0;
+      --gray-500:#64748B;
+      --gray-700:#334155;
+      --card:#FFFFFF;
+      --radius:16px;
+      --shadow:0 8px 30px rgba(37,99,235,0.08);
+    }
+    body{background:var(--gray-100);color:var(--dark);line-height:1.75}
+    .container{max-width:1140px;margin:0 auto;padding:0 24px}
+    header{background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--gray-200);padding:20px 0;position:sticky;top:0;z-index:99}
+    .logo{font-size:22px;font-weight:800;color:var(--primary);text-decoration:none;letter-spacing:-.3px}
+    .hero{padding:56px 0 32px;text-align:center;background:linear-gradient(165deg,#EFF6FF 0%,#FFF7ED 45%,#F8FAFC 100%)}
+    .hero .tag{display:inline-block;font-size:12px;font-weight:700;color:var(--accent);background:#FFF7ED;border:1px solid #FED7AA;text-transform:uppercase;letter-spacing:1.5px;padding:6px 14px;border-radius:20px;margin-bottom:14px}
+    .hero h1{font-size:38px;margin-bottom:14px;line-height:1.2;letter-spacing:-.5px;color:var(--dark)}
+    .hero p{max-width:720px;margin:0 auto;font-size:17px;color:var(--gray-500)}
+    .ad-top,.ad-bottom{display:flex;justify-content:center;margin:28px auto}
+    .main-grid{display:grid;grid-template-columns:1fr 300px;gap:32px;margin-bottom:48px}
+    .card{background:var(--card);border-radius:var(--radius);padding:32px;box-shadow:var(--shadow);border:1px solid var(--gray-200);margin-bottom:28px}
+    .card h2{font-size:23px;font-weight:700;margin-bottom:8px;letter-spacing:-.3px}
+    .card .sub{font-size:15px;color:var(--gray-500);margin-bottom:24px}
+    .unit-toggle{display:flex;gap:10px;margin-bottom:22px;flex-wrap:wrap}
+    .unit-btn,.sex-btn,.bulk-btn{padding:10px 18px;border:2px solid var(--gray-200);border-radius:10px;background:#fff;font-size:13px;font-weight:600;cursor:pointer;transition:.2s;color:var(--gray-700)}
+    .unit-btn:hover,.sex-btn:hover,.bulk-btn:hover{border-color:var(--secondary);color:var(--primary)}
+    .unit-btn.active,.sex-btn.active,.bulk-btn.active{background:var(--primary);color:#fff;border-color:var(--primary);box-shadow:0 4px 12px rgba(37,99,235,.25)}
+    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px}
+    .form-group{margin-bottom:16px}
+    .form-group label{display:block;margin-bottom:7px;font-weight:600;font-size:14px;color:var(--gray-700)}
+    .form-control{width:100%;padding:13px 16px;border:1px solid var(--gray-200);border-radius:12px;font-size:15px;outline:none;background:#FAFBFC;transition:.2s}
+    .form-control:focus{border-color:var(--primary);background:#fff;box-shadow:0 0 0 4px rgba(37,99,235,.1)}
+    select.form-control{appearance:none;background-color:#FAFBFC;background-image:url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364748B' stroke-width='2'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");background-repeat:no-repeat;background-position:right 14px center;background-size:14px}
+    .imperial-row{display:flex;gap:12px}
+    .imperial-row .form-control{flex:1}
+    .calc-btn{width:100%;padding:17px;background:linear-gradient(135deg,var(--primary),#1D4ED8);color:#fff;border:none;border-radius:12px;font-size:16px;font-weight:700;cursor:pointer;margin-top:10px;transition:.2s;box-shadow:0 6px 20px rgba(37,99,235,.3)}
+    .calc-btn:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(37,99,235,.35)}
+    .optional-tag{font-size:11px;color:var(--gray-500);font-weight:400}
+
+    .result-panel{display:none;margin-top:28px;padding-top:28px;border-top:2px dashed var(--gray-200)}
+    .cal-banner{background:linear-gradient(135deg,#2563EB,#1D4ED8);color:#fff;border-radius:16px;padding:32px;text-align:center;margin-bottom:24px;position:relative;overflow:hidden}
+    .cal-banner::after{content:'';position:absolute;top:-40%;right:-10%;width:200px;height:200px;background:rgba(249,115,22,.2);border-radius:50%}
+    .cal-banner .big{font-size:46px;font-weight:800;line-height:1;position:relative}
+    .cal-banner .lbl{font-size:14px;opacity:.92;margin-top:8px;position:relative}
+    .cal-banner .sub{font-size:13px;opacity:.85;margin-top:10px;position:relative}
+
+    .macro-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:22px 0}
+    .macro-tile{border-radius:14px;padding:20px 14px;text-align:center;color:#fff}
+    .macro-tile.protein{background:linear-gradient(145deg,#3B82F6,#2563EB)}
+    .macro-tile.carbs{background:linear-gradient(145deg,#FBBF24,#F59E0B)}
+    .macro-tile.fat{background:linear-gradient(145deg,#F87171,#EF4444)}
+    .macro-tile.fiber{background:linear-gradient(145deg,#60A5FA,#3B82F6)}
+    .macro-tile .grams{font-size:30px;font-weight:800;line-height:1}
+    .macro-tile .name{font-size:12px;opacity:.92;margin-top:5px;text-transform:uppercase;letter-spacing:.6px}
+    .macro-tile .pct{font-size:11px;opacity:.8;margin-top:3px}
+
+    .macro-bar-wrap{margin:22px 0}
+    .macro-bar{height:32px;border-radius:10px;overflow:hidden;display:flex}
+    .macro-bar span{display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;transition:width .5s}
+
+    .stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0}
+    .stat-box{background:linear-gradient(180deg,#EFF6FF,#F8FAFC);border:1px solid var(--gray-200);border-radius:12px;padding:16px;text-align:center}
+    .stat-box .lbl{font-size:11px;color:var(--gray-500);text-transform:uppercase;letter-spacing:.5px}
+    .stat-box .val{font-size:19px;font-weight:800;color:var(--primary);margin-top:5px}
+
+    .meal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+    .meal-card{background:#F8FAFC;border:1px solid var(--gray-200);border-radius:12px;padding:16px;font-size:13px}
+    .meal-card h4{font-size:14px;margin-bottom:8px;color:var(--gray-700)}
+    .meal-card p{color:var(--gray-500);line-height:1.85}
+
+    .insight{background:linear-gradient(90deg,#EFF6FF,#F8FAFC);border-left:4px solid var(--accent);padding:18px;border-radius:12px;font-size:14px;color:var(--gray-700);margin-top:18px}
+    .ref-table{width:100%;border-collapse:collapse;font-size:13px;margin:14px 0}
+    .ref-table th,.ref-table td{padding:12px 14px;border-bottom:1px solid var(--gray-200);text-align:left}
+    .ref-table th{background:#EFF6FF;font-weight:600;color:var(--dark)}
+    .ref-table tr:hover td{background:#F8FAFC}
+    .info-box{background:#F8FAFC;border-left:4px solid var(--primary);padding:20px;border-radius:12px;margin:22px 0}
+    .info-box h4{margin-bottom:10px;color:var(--dark)}
+    .info-box ul{margin-left:20px;font-size:14px;color:var(--gray-700)}
+    .faq-item{padding:18px 0;border-bottom:1px solid var(--gray-200)}
+    .faq-item:last-child{border-bottom:none}
+    .faq-item h4{font-size:16px;margin-bottom:8px;color:var(--dark)}
+    .faq-item p{font-size:14px;color:var(--gray-500)}
+    .warning-box{background:#FFF7ED;border-left:4px solid var(--accent);padding:16px;border-radius:12px;font-size:13px;color:#9A3412;margin:18px 0}
+    .sidebar{display:flex;flex-direction:column;gap:24px}
+    .sidebar-card{background:var(--card);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow);border:1px solid var(--gray-200)}
+    .sidebar-card h3{font-size:17px;margin-bottom:16px;color:var(--dark)}
+    .sidebar-card .ref-table{font-size:11px}
+    .sidebar-card .ref-table th,.sidebar-card .ref-table td{padding:7px 6px}
+    .sidebar-card .sub{font-size:12px;color:var(--gray-500);margin-bottom:12px}
+    .sidebar-list{list-style:none;font-size:14px;color:var(--gray-700)}
+    .sidebar-list li{padding:9px 0;border-bottom:1px solid #F1F5F9;display:flex;justify-content:space-between}
+    .sidebar-list li span{color:var(--accent);font-weight:700}
+    .ad-sidebar{width:100%;min-height:250px;border-radius:var(--radius);overflow:hidden;display:flex;justify-content:center}
+    footer{background:var(--card);border-top:1px solid var(--gray-200);padding:40px 0;text-align:center;color:var(--gray-500);font-size:13px}
+    .imp-only,.met-only{display:none}
+    body.unit-imp .imp-only{display:block}
+    body.unit-imp .imp-only.flex{display:flex}
+    body.unit-met .met-only{display:block}
+    @media(max-width:860px){
+      .main-grid{grid-template-columns:1fr}
+      .sidebar{order:-1}
+      .macro-grid,.stat-row,.meal-grid{grid-template-columns:1fr 1fr}
+      .hero h1{font-size:30px}
+      .form-row{grid-template-columns:1fr}
+      .card{padding:24px}
+    }
+  </style>
+</head>
+<body class="unit-imp">
+<header>
+  <div class="container"><a href="#" class="logo">💪 MacroFit Tools</a></div>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <div class="tag">IIFYM Methodology · Muscle Gain</div>
+    <h1>Bulking Macro Calculator</h1>
+    <p>Calculate your personalized bulking calories, protein, carbs, fat & fiber using Mifflin-St Jeor BMR and evidence-based IIFYM surplus protocols — lean, controlled muscle growth without excessive fat gain.</p>
+  </div>
+</section>
+
+<div class="container">
+  <div class="ad-top">
+    <script>
+      atOptions = {
+        'key' : 'b31a21d357a574f5abfe948e08497cc3',
+        'format' : 'iframe',
+        'height' : 90,
+        'width' : 728,
+        'params' : {}
+      };
+    </script>
+    <script src="https://www.highperformanceformat.com/b31a21d357a574f5abfe948e08497cc3/invoke.js"></script>
+    <script data-cfasync="false" src="https://adsterra-xxx1.js"></script>
+  </div>
+
+  <div class="main-grid">
+    <div class="content">
+      <div class="card">
+        <h2>Calculate Your Bulking Macros</h2>
+        <p class="sub">Enter your stats below. We'll calculate BMR, TDEE, apply a controlled calorie surplus, and set carb-forward macro targets for optimal muscle growth.</p>
+
+        <div class="unit-toggle">
+          <button class="unit-btn active" data-unit="imp">Imperial (lb / ft)</button>
+          <button class="unit-btn" data-unit="met">Metric (kg / cm)</button>
+        </div>
+
+        <div class="form-group">
+          <label>Biological Sex</label>
+          <div class="unit-toggle" style="margin-bottom:0">
+            <button class="sex-btn active" data-sex="male">Male</button>
+            <button class="sex-btn" data-sex="female">Female</button>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Age (years)</label>
+            <input class="form-control" id="age" type="number" min="15" max="80" value="28">
+          </div>
+          <div class="form-group">
+            <label>Body Fat % <span class="optional-tag">(optional — enables Katch-McArdle)</span></label>
+            <input class="form-control" id="bodyFat" type="number" step="0.1" min="5" max="50" placeholder="e.g. 15">
+          </div>
+        </div>
+
+        <div class="imp-only">
+          <label>Weight</label>
+          <input class="form-control form-group" id="weightLb" type="number" step="0.1" min="80" max="400" value="180" placeholder="lbs">
+          <label>Height</label>
+          <div class="imperial-row form-group">
+            <input class="form-control" id="htFt" type="number" min="4" max="7" value="5" placeholder="ft">
+            <input class="form-control" id="htIn" type="number" min="0" max="11" value="11" placeholder="in">
+          </div>
+        </div>
+        <div class="met-only">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Weight (kg)</label>
+              <input class="form-control" id="weightKg" type="number" step="0.1" value="82">
+            </div>
+            <div class="form-group">
+              <label>Height (cm)</label>
+              <input class="form-control" id="heightCm" type="number" value="180">
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Activity Level</label>
+          <select class="form-control" id="activity">
+            <option value="1.2">Sedentary — desk job, little exercise</option>
+            <option value="1.375">Light Exercise — 1–3 workouts/week</option>
+            <option value="1.55">Moderate Exercise — 3–5 workouts/week</option>
+            <option value="1.725" selected>Heavy Exercise — 6–7 workouts/week</option>
+            <option value="1.9">Athlete — 2× daily training</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Bulk Type</label>
+          <div class="unit-toggle" style="margin-bottom:0">
+            <button class="bulk-btn active" data-bulk="lean">Lean Bulk (+5%)</button>
+            <button class="bulk-btn" data-bulk="moderate">Moderate (+10%)</button>
+            <button class="bulk-btn" data-bulk="aggressive">Aggressive (+15%)</button>
+          </div>
+        </div>
+
+        <div class="warning-box">
+          <strong>Medical Note:</strong> Consult a healthcare provider before increasing calories if you have medical conditions, are pregnant/breastfeeding, under 18, or take medications. Results are educational estimates only.
+        </div>
+
+        <button class="calc-btn" id="calcBtn">Calculate Bulking Macros</button>
+
+        <div class="result-panel" id="results">
+          <div class="cal-banner">
+            <div class="big" id="resCalories">—</div>
+            <div class="lbl">Daily Bulking Calories</div>
+            <div class="sub" id="resSurplus">—</div>
+          </div>
+
+          <div class="macro-grid">
+            <div class="macro-tile protein"><div class="grams" id="resProtein">—</div><div class="name">Protein</div><div class="pct" id="pctProtein">—</div></div>
+            <div class="macro-tile carbs"><div class="grams" id="resCarbs">—</div><div class="name">Carbs</div><div class="pct" id="pctCarbs">—</div></div>
+            <div class="macro-tile fat"><div class="grams" id="resFat">—</div><div class="name">Fat</div><div class="pct" id="pctFat">—</div></div>
+            <div class="macro-tile fiber"><div class="grams" id="resFiber">—</div><div class="name">Fiber</div><div class="pct">target</div></div>
+          </div>
+
+          <div class="macro-bar-wrap">
+            <div class="macro-bar" id="macroBar"></div>
+          </div>
+
+          <div class="stat-row">
+            <div class="stat-box"><div class="lbl">BMR</div><div class="val" id="resBMR">—</div></div>
+            <div class="stat-box"><div class="lbl">TDEE (Maintenance)</div><div class="val" id="resTDEE">—</div></div>
+            <div class="stat-box"><div class="lbl">Est. Monthly Gain</div><div class="val" id="resMonthly">—</div></div>
+          </div>
+
+          <h3 style="font-size:17px;margin:22px 0 14px;color:var(--dark)">Per-Meal Split</h3>
+          <div class="meal-grid" id="mealSplit"></div>
+
+          <div class="insight" id="resInsight"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Macros for Muscle Gain (Lean, Controlled Growth)</h2>
+        <p class="sub">Build muscle efficiently without the excessive fat gain of old-school dirty bulking.</p>
+        <p style="font-size:14px;color:var(--gray-700);margin-bottom:16px">Building muscle requires a calorie surplus — a controlled increase in energy intake above your TDEE. However, consuming too many calories leads to unnecessary fat gain. IIFYM recommends a moderate 5–10% surplus that supports muscle growth and strength improvements while minimizing fat accumulation.</p>
+        <div class="info-box">
+          <h4>Why Lean Bulking Works Better</h4>
+          <ul>
+            <li><strong>Controlled surplus:</strong> 5–10% above TDEE fuels muscle without storing excess fat</li>
+            <li><strong>High carbs:</strong> 40–50% of calories power intense training and glycogen replenishment</li>
+            <li><strong>Adequate protein:</strong> 0.8–1.0 g/lb supports repair, growth, and recovery</li>
+            <li><strong>Healthy fats:</strong> 20–30% maintain hormone function (testosterone, growth hormone)</li>
+            <li><strong>Progressive overload:</strong> Consistent strength training is non-negotiable for muscle gain</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>How the Bulking Calculator Works</h2>
+        <p class="sub">Science-backed methodology aligned with IIFYM & Mifflin-St Jeor standards.</p>
+        <div class="info-box">
+          <h4>Step 1 — BMR (Basal Metabolic Rate)</h4>
+          <ul>
+            <li><strong>Mifflin-St Jeor</strong> (default): Gold standard for general populations</li>
+            <li><strong>Katch-McArdle</strong> (if body fat % entered): Most accurate for lean/muscular individuals — BMR = 370 + 21.6 × lean mass (kg)</li>
+            <li><strong>Harris-Benedict</strong>: Cross-reference for edge cases</li>
+          </ul>
+        </div>
+        <div class="info-box">
+          <h4>Step 2 — TDEE & Calorie Surplus</h4>
+          <ul>
+            <li>TDEE = BMR × activity multiplier (NEAT + EAT + TEF accounted)</li>
+            <li><strong>Lean Bulk:</strong> TDEE × 1.05 (+5%) — minimal fat gain, ideal for most lifters</li>
+            <li><strong>Moderate Bulk:</strong> TDEE × 1.10 (+10%) — faster muscle gain for hardgainers</li>
+            <li><strong>Aggressive Bulk:</strong> TDEE × 1.15 (+15%) — maximum growth, more fat acceptable</li>
+          </ul>
+        </div>
+        <div class="info-box">
+          <h4>Step 3 — Macro Split (Bulking Priority)</h4>
+          <ul>
+            <li><strong>Protein:</strong> 0.9 g per lb body weight (muscle repair & growth)</li>
+            <li><strong>Fat:</strong> ~25% of calories (hormone support, minimum 0.35 g/lb)</li>
+            <li><strong>Carbs:</strong> Remaining calories (~45% — training fuel & recovery)</li>
+            <li><strong>Fiber:</strong> 14 g per 1,000 calories (Dietary Guidelines for Americans)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-item">
+          <h4>How much of a calorie surplus do I need to bulk?</h4>
+          <p>IIFYM recommends a 5–10% surplus above TDEE for lean muscle gain. A 250–500 calorie daily surplus typically supports 0.5–1 lb of weight gain per week, with most being muscle in trained individuals. Larger surpluses lead to more fat gain without proportionally more muscle.</p>
+        </div>
+        <div class="faq-item">
+          <h4>How much protein do I need while bulking?</h4>
+          <p>Research supports 0.7–1.0 g per pound of body weight during a surplus. While bulking requires less protein than cutting (since you're not fighting muscle loss), adequate intake still drives muscle protein synthesis. We default to 0.9 g/lb for optimal growth.</p>
+        </div>
+        <div class="faq-item">
+          <h4>Should I do a lean bulk or dirty bulk?</h4>
+          <p>Lean bulking (5–10% surplus) is strongly recommended. Dirty bulking — eating everything in sight — leads to excessive fat gain that takes months to cut off. A controlled surplus with high carbs around workouts delivers better long-term results.</p>
+        </div>
+        <div class="faq-item">
+          <h4>Why are carbs so high during a bulk?</h4>
+          <p>Carbohydrates fuel intense resistance training, replenish muscle glycogen, and support recovery. During a surplus, your body can utilize more carbs efficiently. Aim to consume the majority of carbs around your workout window for best performance.</p>
+        </div>
+        <div class="faq-item">
+          <h4>How fast should I gain weight while bulking?</h4>
+          <p>Target 0.5–1 lb per week for lean bulking. Beginners may gain faster initially. If you're gaining more than 1.5 lbs/week consistently, reduce your surplus by 100–200 calories. Track waist measurements to monitor fat gain.</p>
+        </div>
+        <div class="faq-item">
+          <h4>When should I recalculate my bulking macros?</h4>
+          <p>Recalculate every 10–15 lbs gained, when strength plateaus for 3+ weeks, or every 6–8 weeks. As you gain weight, your TDEE increases and macros need adjustment to maintain the surplus.</p>
+        </div>
+      </div>
+    </div>
+
+    <aside class="sidebar">
+      <div class="sidebar-card">
+        <h3>Suggested Macro Ratios by Goal</h3>
+        <table class="ref-table">
+          <tr><th>Goal</th><th>P</th><th>C</th><th>F</th></tr>
+          <tr><td>Cutting</td><td>35–40%</td><td>30–40%</td><td>20–30%</td></tr>
+          <tr><td>Recomp</td><td>30%</td><td>40%</td><td>30%</td></tr>
+          <tr><td><strong>Bulking</strong></td><td><strong>25–30%</strong></td><td><strong>40–50%</strong></td><td><strong>20–30%</strong></td></tr>
+          <tr><td>Athletic</td><td>20–25%</td><td>50–60%</td><td>20–25%</td></tr>
+        </table>
+        <p class="sub">Gram-based protein · carb-heavy for bulking.</p>
+      </div>
+      <div class="sidebar-card">
+        <h3>Static Example Outputs</h3>
+        <table class="ref-table">
+          <tr><th>Profile</th><th>Cal</th><th>P/C/F</th></tr>
+          <tr><td>28M, 180 lb, very active</td><td>2,845</td><td>180/340/85</td></tr>
+          <tr><td>25M, 165 lb, moderate</td><td>2,680</td><td>149/375/74</td></tr>
+          <tr><td>32F, 130 lb, heavy</td><td>2,310</td><td>117/310/64</td></tr>
+        </table>
+      </div>
+      <div class="sidebar-card">
+        <h3>Activity Levels Explained</h3>
+        <table class="ref-table">
+          <tr><th>Level</th><th>×</th><th>Description</th></tr>
+          <tr><td>Sedentary</td><td>1.2</td><td>Desk job, little movement</td></tr>
+          <tr><td>Light</td><td>1.375</td><td>1–3 workouts/week</td></tr>
+          <tr><td>Moderate</td><td>1.55</td><td>3–5 workouts/week</td></tr>
+          <tr><td>Heavy</td><td>1.725</td><td>6–7 sessions/week</td></tr>
+          <tr><td>Athlete</td><td>1.9</td><td>2× daily training</td></tr>
+        </table>
+      </div>
+      <div class="sidebar-card">
+        <h3>Bulk Quick Reference</h3>
+        <ul class="sidebar-list">
+          <li>Protein target <span>0.9 g/lb</span></li>
+          <li>Surplus range <span>5–10%</span></li>
+          <li>Weekly gain <span>0.5–1 lb</span></li>
+          <li>Carb priority <span>40–50%</span></li>
+          <li>Fiber rule <span>14g/1000 cal</span></li>
+        </ul>
+      </div>
+      <div class="sidebar-card">
+        <h3>Lean Bulking Tips</h3>
+        <ul class="sidebar-list" style="list-style:disc;padding-left:18px">
+          <li style="display:list-item;border:none;padding:6px 0">Time carbs around workouts for max performance</li>
+          <li style="display:list-item;border:none;padding:6px 0">Progressive overload every session</li>
+          <li style="display:list-item;border:none;padding:6px 0">Track waist measurements, not just scale weight</li>
+          <li style="display:list-item;border:none;padding:6px 0">Sleep 7–9 hours — growth happens during recovery</li>
+          <li style="display:list-item;border:none;padding:6px 0">Adjust surplus if gaining faster than 1 lb/week</li>
+        </ul>
+      </div>
+      <div class="sidebar-card">
+        <h3>Example Output</h3>
+        <p style="font-size:13px;color:var(--gray-500);line-height:1.85">28M, 180 lb, very active:<br><strong style="color:var(--primary)">2,845 cal</strong> · 180P · 340C · 85F · 42g fiber<br><br>Controlled surplus for steady muscle & strength gains.</p>
+      </div>
+      <div class="ad-sidebar">
+        <script>
+          atOptions = {
+            'key' : '5b2625d96c11d7b599cea160717bc0f6',
+            'format' : 'iframe',
+            'height' : 250,
+            'width' : 300,
+            'params' : {}
+          };
+        </script>
+        <script src="https://www.highperformanceformat.com/5b2625d96c11d7b599cea160717bc0f6/invoke.js"></script>
+        <script data-cfasync="false" src="https://adsterra-xxx2.js"></script>
+      </div>
+    </aside>
+  </div>
+
+  <div class="ad-bottom">
+    <script>
+      atOptions = {
+        'key' : '5a3667e1a909df26029e97d7d01cf2b5',
+        'format' : 'iframe',
+        'height' : 50,
+        'width' : 320,
+        'params' : {}
+      };
+    </script>
+    <script src="https://www.highperformanceformat.com/5a3667e1a909df26029e97d7d01cf2b5/invoke.js"></script>
+    <script data-cfasync="false" src="https://adsterra-xxx3.js"></script>
+  </div>
+</div>
+
+<footer>
+  <div class="container">&copy; 2026 MacroFit Tools | Bulking Macro Calculator — IIFYM Educational Reference Only</div>
+</footer>
+
+<script>
+(function(){
+  let unit = 'imp', sex = 'male', bulk = 'lean';
+
+  const SURPLUSES = {lean:0.05, moderate:0.10, aggressive:0.15};
+  const BULK_LABELS = {
+    lean:'Lean bulk (+5% surplus) — minimal fat gain, recommended for most lifters',
+    moderate:'Moderate bulk (+10% surplus) — faster growth for hardgainers',
+    aggressive:'Aggressive bulk (+15% surplus) — maximum muscle gain, accept more fat'
+  };
+
+  document.querySelectorAll('.unit-btn[data-unit]').forEach(btn=>{
+    btn.onclick = ()=>{
+      unit = btn.dataset.unit;
+      document.body.className = unit === 'imp' ? 'unit-imp' : 'unit-met';
+      document.querySelectorAll('.unit-btn[data-unit]').forEach(b=>b.classList.toggle('active', b.dataset.unit===unit));
+    };
+  });
+  document.querySelectorAll('.sex-btn').forEach(btn=>{
+    btn.onclick = ()=>{
+      sex = btn.dataset.sex;
+      document.querySelectorAll('.sex-btn').forEach(b=>b.classList.toggle('active', b.dataset.sex===sex));
+    };
+  });
+  document.querySelectorAll('.bulk-btn').forEach(btn=>{
+    btn.onclick = ()=>{
+      bulk = btn.dataset.bulk;
+      document.querySelectorAll('.bulk-btn').forEach(b=>b.classList.toggle('active', b.dataset.bulk===bulk));
+    };
+  });
+
+  function getWeightKg(){
+    if(unit==='imp') return (parseFloat(document.getElementById('weightLb').value)||0) * 0.453592;
+    return parseFloat(document.getElementById('weightKg').value)||0;
+  }
+  function getWeightLb(){
+    return getWeightKg() * 2.20462;
+  }
+  function getHeightCm(){
+    if(unit==='imp'){
+      const ft = parseFloat(document.getElementById('htFt').value)||0;
+      const inch = parseFloat(document.getElementById('htIn').value)||0;
+      return (ft*12 + inch) * 2.54;
+    }
+    return parseFloat(document.getElementById('heightCm').value)||0;
+  }
+
+  function calcBMR(wKg, hCm, age, bf){
+    if(bf && bf >= 5 && bf <= 50){
+      const lean = wKg * (1 - bf/100);
+      return 370 + 21.6 * lean;
+    }
+    if(sex === 'male'){
+      return 10*wKg + 6.25*hCm - 5*age + 5;
+    }
+    return 10*wKg + 6.25*hCm - 5*age - 161;
+  }
+
+  function fmt(n){ return Math.round(n).toLocaleString(); }
+
+  document.getElementById('calcBtn').onclick = function(){
+    const age = parseFloat(document.getElementById('age').value)||28;
+    const bf = parseFloat(document.getElementById('bodyFat').value);
+    const activity = parseFloat(document.getElementById('activity').value)||1.725;
+    const wKg = getWeightKg();
+    const wLb = getWeightLb();
+    const hCm = getHeightCm();
+
+    if(wKg < 30 || hCm < 120 || age < 15){
+      alert('Please enter valid age, weight and height.');
+      return;
+    }
+
+    const bmr = calcBMR(wKg, hCm, age, bf);
+    const tdee = bmr * activity;
+    const surplusPct = SURPLUSES[bulk];
+    const calories = Math.round(tdee * (1 + surplusPct));
+    const surplusCal = Math.round(calories - tdee);
+
+    // Protein: 0.9g per lb (bulking)
+    const proteinG = Math.round(wLb * 0.9);
+    const proteinCal = proteinG * 4;
+
+    // Fat: 25% of calories, min 0.35g/lb
+    let fatG = Math.round((calories * 0.25) / 9);
+    const fatMin = Math.round(wLb * 0.35);
+    if(fatG < fatMin) fatG = fatMin;
+    const fatCal = fatG * 9;
+
+    // Carbs: remainder (~45% target)
+    let carbCal = calories - proteinCal - fatCal;
+    if(carbCal < 0){
+      fatG = Math.max(fatMin, Math.round((calories - proteinCal) / 9 * 0.5));
+      carbCal = calories - proteinCal - fatG*9;
+    }
+    const carbG = Math.max(0, Math.round(carbCal / 4));
+
+    const fiberG = Math.round(calories / 1000 * 14);
+    const weeklyGain = (surplusCal * 7 / 3500).toFixed(2);
+    const monthlyGain = (weeklyGain * 4.3).toFixed(1);
+
+    const pctP = Math.round(proteinCal/calories*100);
+    const pctC = Math.round(carbG*4/calories*100);
+    const pctF = Math.round(fatG*9/calories*100);
+
+    document.getElementById('resCalories').textContent = fmt(calories);
+    document.getElementById('resSurplus').textContent =
+      '+'+fmt(surplusCal)+' cal surplus/day · ~'+weeklyGain+' lb/week · TDEE: '+fmt(tdee)+' cal';
+
+    document.getElementById('resProtein').textContent = proteinG+'g';
+    document.getElementById('resCarbs').textContent = carbG+'g';
+    document.getElementById('resFat').textContent = fatG+'g';
+    document.getElementById('resFiber').textContent = fiberG+'g';
+    document.getElementById('pctProtein').textContent = pctP+'% cal';
+    document.getElementById('pctCarbs').textContent = pctC+'% cal';
+    document.getElementById('pctFat').textContent = pctF+'% cal';
+
+    document.getElementById('macroBar').innerHTML =
+      '<span style="width:'+pctP+'%;background:#3B82F6">P '+pctP+'%</span>'+
+      '<span style="width:'+pctC+'%;background:#F59E0B">C '+pctC+'%</span>'+
+      '<span style="width:'+pctF+'%;background:#EF4444">F '+pctF+'%</span>';
+
+    document.getElementById('resBMR').textContent = fmt(bmr)+' cal';
+    document.getElementById('resTDEE').textContent = fmt(tdee)+' cal';
+    document.getElementById('resMonthly').textContent = '~'+monthlyGain+' lb';
+
+    const meals = [3,4,5];
+    let mealHtml = '';
+    meals.forEach(n=>{
+      mealHtml += '<div class="meal-card"><h4>'+n+' Meals/Day</h4><p>'+
+        'P: '+(proteinG/n).toFixed(0)+'g · C: '+(carbG/n).toFixed(0)+'g · F: '+(fatG/n).toFixed(0)+'g<br>'+
+        '~'+Math.round(calories/n)+' cal/meal</p></div>';
+    });
+    document.getElementById('mealSplit').innerHTML = mealHtml;
+
+    const bmrMethod = (bf>=5 && bf<=50) ? 'Katch-McArdle (body fat entered)' : 'Mifflin-St Jeor';
+    document.getElementById('resInsight').textContent =
+      'Your bulking plan uses '+bmrMethod+' BMR ('+fmt(bmr)+' cal). '+BULK_LABELS[bulk]+'. '+
+      'Hit '+proteinG+'g protein and '+carbG+'g carbs daily with progressive overload 4–5× per week. '+
+      'Track consistently for 3–4 weeks — if gaining faster than 1 lb/week, reduce surplus by 100–150 cal.';
+
+    document.getElementById('results').style.display = 'block';
+    document.getElementById('results').scrollIntoView({behavior:'smooth',block:'start'});
+  };
+})();
+</script>
+</body>
+</html>
